@@ -1,0 +1,65 @@
+﻿@module "FreeQuickhacks"
+
+// Textes de FreeQuickhacks, dans les 19 langues du jeu. « code » vient de GetLanguage.
+class FreeQuickhacksText
+{
+	// Le jeu emploie aussi bien « ja » que « ru-ru » : ramène ces variantes au code attendu par les textes.
+	public static function GetLanguage( game : GameInstance ) : String
+	{
+		var option : ConfigVarListName;
+		var value : String;
+		option = ( ( ConfigVarListName )( GameInstance.GetSettingsSystem( game ).GetVar( '/language', 'OnScreen' ) ) );
+		if( !( option ) )
+		{
+			return "en";
+		}
+		value = NameToString( option.GetValue() );
+		if( value == "es-mx" || value == "zh-tw" )
+		{
+			return value;
+		}
+		value = StrLeft( value, 2 );
+		if( value == "es" ) { return "es-es"; }
+		if( value == "zh" ) { return "zh-cn"; }
+		if( value == "cz" ) { return "cs"; }
+		if( value == "uk" ) { return "ua"; }
+		if( value == "jp" ) { return "ja"; }
+		if( value == "kr" ) { return "ko"; }
+		return value;
+	}
+
+	// Terme du jeu, déjà traduit dans la langue choisie par le joueur ; l'anglais ne sert que de secours.
+	public static function GetGameText( key : CName, english : String ) : String
+	{
+		var text : String;
+		text = GetLocalizedTextByKey( key );
+		if( text == "" )
+		{
+			return english;
+		}
+		return text;
+	}
+
+	public static function GetCostHelp( code : String ) : String
+	{
+		if( code == "fr" ) { return "Part du coût normal. À 0 %, les piratages rapides sont gratuits."; }
+		if( code == "de" ) { return "Anteil der normalen Kosten. Bei 0 % sind Quickhacks kostenlos."; }
+		if( code == "es-es" ) { return "Parte del coste normal. Con 0 %, los hackeos rápidos son gratis."; }
+		if( code == "es-mx" ) { return "Parte del costo normal. Con 0 %, los hackeos rápidos son gratis."; }
+		if( code == "it" ) { return "Quota del costo normale. Allo 0% gli hacking rapidi sono gratuiti."; }
+		if( code == "pt" ) { return "Parte do custo normal. Com 0%, os hacks rápidos são gratuitos."; }
+		if( code == "pl" ) { return "Część normalnego kosztu. Przy 0% hacki są darmowe."; }
+		if( code == "ru" ) { return "Доля обычной стоимости. При 0 % скрипты бесплатны."; }
+		if( code == "ua" ) { return "Частка звичайної вартості. При 0 % швидкозлами безкоштовні."; }
+		if( code == "cs" ) { return "Podíl běžné ceny. Při 0 % jsou rychlé hacky zdarma."; }
+		if( code == "hu" ) { return "A normál költség aránya. 0% esetén a gyorshekkelések ingyenesek."; }
+		if( code == "tr" ) { return "Normal maliyetin oranı. %0 olduğunda hızlı hackler ücretsizdir."; }
+		if( code == "ar" ) { return "نسبة من التكلفة العادية. عند 0% تصبح عمليات الاختراق السريع مجانية."; }
+		if( code == "ja" ) { return "通常の使用量に対する割合。0%でクイックハックが無料になります。"; }
+		if( code == "ko" ) { return "기본 소모량에 대한 비율. 0%이면 퀵핵이 무료입니다."; }
+		if( code == "zh-cn" ) { return "占正常消耗的比例。设为 0% 时，快速破解免费。"; }
+		if( code == "zh-tw" ) { return "占正常用量的比例。設為 0% 時，速駭免費。"; }
+		if( code == "th" ) { return "สัดส่วนของค่าใช้จ่ายปกติ ที่ 0% แฮคฉับไวไม่เสีย RAM"; }
+		return "Share of the normal cost. At 0%, quickhacks are free.";
+	}
+}

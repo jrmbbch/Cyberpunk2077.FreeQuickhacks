@@ -4,7 +4,7 @@ Coût des piratages rapides ramené à 0 dans Cyberpunk 2077.
 
 ## Propre à ce mod
 
-- À développer en dernier, après tous les autres mods.
+- `BaseScriptableAction.GetCost` sert à la fois à l'affichage, à la vérification et au paiement : ne modifier que son résultat, et seulement pour une action du joueur payée en mémoire.
 - Ne changer que le coût en mémoire des piratages rapides : ni leurs effets, ni leur durée, ni leur temps de recharge.
 
 ## Langues

@@ -1,0 +1,41 @@
+﻿@module "FreeQuickhacks"
+
+class FreeQuickhacksCost
+{
+	// Coût réduit selon le réglage, seulement pour un piratage du joueur payé en mémoire.
+	public static function Apply( action : BaseScriptableAction, cost : Int32 ) : Int32
+	{
+		var player : PlayerPuppet;
+		var record : ObjectAction_Record;
+		var costs : array< weak< ObjectActionCost_Record > >;
+		var pool : StatPoolCost_Record;
+		if( cost <= 0 )
+		{
+			return cost;
+		}
+		player = ( ( PlayerPuppet )( action.GetExecutor() ) );
+		record = action.GetObjectActionRecord();
+		if( !( player ) || !( record ) )
+		{
+			return cost;
+		}
+		record.Costs( costs );
+		if( costs.Size() == 0 )
+		{
+			return cost;
+		}
+		pool = ( ( StatPoolCost_Record )( costs[ 0 ] ) );
+		if( !( pool ) || pool.StatPool().StatPoolType() != gamedataStatPoolType.Memory )
+		{
+			return cost;
+		}
+		return CeilF( ( ( ( Float )( cost ) ) * FreeQuickhacksSettings.Get( player.GetGame(), "freequickhacks.cost" ) ) / 100.0 );
+	}
+}
+
+// Le jeu calcule, affiche et retire le coût par cette fonction : la vérification et le paiement suivent d'eux-mêmes.
+@wrapMethod(BaseScriptableAction)
+function GetCost() : Int32
+{
+	return FreeQuickhacksCost.Apply( this, GetCost() );
+}

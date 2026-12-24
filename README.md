@@ -1,5 +1,7 @@
 ﻿# Free Quickhacks
 
+![Aperçu de Free Quickhacks](modio/image.png)
+
 Coût des piratages rapides ramené à 0 dans Cyberpunk 2077.
 
 > Version 1.0 disponible sur [GitHub](https://github.com/jrmbbch/Cyberpunk2077.FreeQuickhacks/releases). Le mod n'est pas encore publié sur mod.io.

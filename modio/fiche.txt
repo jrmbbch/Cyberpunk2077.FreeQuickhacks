@@ -1,0 +1,4 @@
+﻿Nom : Free Quickhacks
+Résumé : Your quickhacks cost no RAM. With Settings Hub, you can keep part of the normal cost.
+Version : 1.0
+Visibilité : privée

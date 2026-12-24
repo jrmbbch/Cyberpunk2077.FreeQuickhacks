@@ -79,7 +79,7 @@ class FreeQuickhacksSettings
 		var code : String;
 		var text : String;
 		code = FreeQuickhacksText.GetLanguage( game );
-		text = "mod|freequickhacks|Free Quickhacks|0.1|JRM|-\n";
+		text = "mod|freequickhacks|Free Quickhacks|1.0|JRM|-\n";
 		text = text + ( ( "header|" + FreeQuickhacksText.GetGameText( 'UI-Filters-Hacks', "Quickhacks" ) ) + "\n" );
 		text = text + ( ( "slider|freequickhacks.cost|" + FreeQuickhacksText.GetGameText( 'UI-Quickhacks-TitleMemoryCost', "RAM Cost" ) ) + ( ( "|" + FreeQuickhacksText.GetCostHelp( code ) ) + ( ( "|0|100|5|" + IntToString( RoundF( FreeQuickhacksSettings.GetDefault( "freequickhacks.cost" ) ) ) ) + "|0|%|-\n" ) ) );
 		return text;
